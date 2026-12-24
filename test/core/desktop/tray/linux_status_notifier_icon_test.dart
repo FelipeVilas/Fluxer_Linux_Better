@@ -91,7 +91,14 @@ void main() {
               entries: <StatusMenuEntry>[
                 StatusMenuAction(
                   label: 'Online',
+                  checked: true,
+                  radio: true,
+                  onSelected: () => statusClicks++,
+                ),
+                StatusMenuAction(
+                  label: 'Invisible',
                   checked: false,
+                  radio: true,
                   onSelected: () => statusClicks++,
                 ),
               ],
@@ -172,15 +179,91 @@ void main() {
         final List<DBusValue> submenuNode = topChildren[2]
             .asVariant()
             .asStruct();
+        final int submenuId = submenuNode[0].asInt32();
         final List<DBusValue> subChildren = submenuNode[2].asArray().toList();
-        final int onlineId = subChildren[0].asVariant().asStruct()[0].asInt32();
+        final List<DBusValue> onlineNode = subChildren[0]
+            .asVariant()
+            .asStruct();
+        final int onlineId = onlineNode[0].asInt32();
+        final Map<String, DBusValue> onlineProps = onlineNode[1]
+            .asStringVariantDict();
+        expect(onlineProps['toggle-type']?.asString(), 'radio');
+        expect(onlineProps['toggle-state']?.asInt32(), 1);
+
+        final List<DBusValue> invisibleNode = subChildren[1]
+            .asVariant()
+            .asStruct();
+        final int invisibleId = invisibleNode[0].asInt32();
+        final Map<String, DBusValue> invisibleProps = invisibleNode[1]
+            .asStringVariantDict();
+        expect(invisibleProps['toggle-type']?.asString(), 'radio');
+        expect(invisibleProps['toggle-state']?.asInt32(), 0);
+
+        final List<DBusSignal> propSignals = <DBusSignal>[];
+        final propSub = DBusSignalStream(
+          hostClient,
+          sender: trayOwner,
+          interface: 'com.canonical.dbusmenu',
+          name: 'ItemsPropertiesUpdated',
+        ).listen(propSignals.add);
+        addTearDown(propSub.cancel);
+
+        // AboutToShow on a submenu containing radio toggles asks Qt to refresh.
+        final DBusMethodSuccessResponse aboutReply = await menu.callMethod(
+          'com.canonical.dbusmenu',
+          'AboutToShow',
+          <DBusValue>[DBusInt32(submenuId)],
+        );
+        expect(aboutReply.values.single.asBoolean(), isTrue);
+
         await menu.callMethod('com.canonical.dbusmenu', 'Event', <DBusValue>[
-          DBusInt32(onlineId),
+          DBusInt32(invisibleId),
           const DBusString('clicked'),
           const DBusVariant(DBusString('')),
           const DBusUint32(0),
         ]);
         expect(statusClicks, 1);
+
+        // Switching status emits ItemsPropertiesUpdated for both old and new radio items.
+        tray.setMenu(<StatusMenuEntry>[
+          StatusMenuAction(
+            label: 'Mute_Mic',
+            checked: true,
+            onSelected: () => muteClicks++,
+          ),
+          const StatusMenuSeparator(),
+          StatusMenuSubmenu(
+            label: 'Status',
+            entries: <StatusMenuEntry>[
+              StatusMenuAction(
+                label: 'Online',
+                checked: false,
+                radio: true,
+                onSelected: () => statusClicks++,
+              ),
+              StatusMenuAction(
+                label: 'Invisible',
+                checked: true,
+                radio: true,
+                onSelected: () => statusClicks++,
+              ),
+            ],
+          ),
+        ]);
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+        expect(propSignals, isNotEmpty);
+        final List<DBusValue> updatedEntries = propSignals.last.values[0]
+            .asArray()
+            .toList();
+        final Map<int, int?> toggleStates = <int, int?>{
+          for (final DBusValue entry in updatedEntries)
+            entry.asStruct()[0].asInt32(): entry
+                .asStruct()[1]
+                .asStringVariantDict()['toggle-state']
+                ?.asInt32(),
+        };
+        expect(toggleStates[onlineId], 0);
+        expect(toggleStates[invisibleId], 1);
       } finally {
         tray.dispose();
         await Future<void>.delayed(const Duration(milliseconds: 50));

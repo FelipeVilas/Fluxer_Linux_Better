@@ -34,11 +34,13 @@ class _MenuBuilder {
     String label,
     VoidCallback onClick, {
     bool? checked,
+    bool radio = false,
   }) {
     target.add(
       StatusMenuAction(
         label: label,
         checked: checked,
+        radio: radio,
         onSelected: () => _runMenuAction(onClick),
       ),
     );
@@ -69,6 +71,7 @@ class _MenuBuilder {
         presenceStatusLabel(value, l10n),
         () => actions.setStatus(status),
         checked: state.presenceStatus == value,
+        radio: true,
       );
     }
     if (state.accounts.isEmpty) {
@@ -83,6 +86,7 @@ class _MenuBuilder {
         account.label,
         () => unawaited(actions.switchAccount(account.userId)),
         checked: account.isCurrent,
+        radio: true,
       );
     }
     separator(accountsMenu);

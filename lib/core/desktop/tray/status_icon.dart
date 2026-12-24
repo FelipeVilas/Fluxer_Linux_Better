@@ -9,11 +9,13 @@ final class StatusMenuAction extends StatusMenuEntry {
     required this.label,
     required this.onSelected,
     this.checked,
+    this.radio = false,
   });
 
   final String label;
   final VoidCallback onSelected;
   final bool? checked;
+  final bool radio;
 }
 
 final class StatusMenuSubmenu extends StatusMenuEntry {

@@ -212,17 +212,30 @@ class LinuxStatusNotifierIcon implements StatusIcon {
   void setMenu(List<StatusMenuEntry> entries) {
     _enqueue(() async {
       final bool hadMenu = _menuObject.hasItems;
-      final int revision = _menuObject.replaceEntries(entries);
+      final _MenuUpdate update = _menuObject.replaceEntries(entries);
       if (_menuObject.hasItems != hadMenu) {
         await _sniObject.emitPropertiesChanged(
           _kSniInterface,
           changedProperties: <String, DBusValue>{'Menu': _sniObject.menuPath},
         );
       }
-      await _menuObject.emitSignal(_kMenuInterface, 'LayoutUpdated', <DBusValue>[
-        DBusUint32(revision),
-        const DBusInt32(0),
-      ]);
+      if (update.updatedProps.isNotEmpty || update.removedProps.isNotEmpty) {
+        await _menuObject.emitSignal(
+          _kMenuInterface,
+          'ItemsPropertiesUpdated',
+          <DBusValue>[
+            DBusArray(DBusSignature('(ia{sv})'), update.updatedProps),
+            DBusArray(DBusSignature('(ias)'), update.removedProps),
+          ],
+        );
+      }
+      for (final int parentId in update.changedParents) {
+        await _menuObject.emitSignal(
+          _kMenuInterface,
+          'LayoutUpdated',
+          <DBusValue>[DBusUint32(update.revision), DBusInt32(parentId)],
+        );
+      }
     });
   }
 
@@ -522,15 +535,35 @@ class _StatusNotifierItemObject extends DBusObject {
 class _MenuNode {
   _MenuNode({
     required this.id,
+    required this.parentId,
     required this.properties,
     this.children = const <_MenuNode>[],
     this.onSelected,
   });
 
   final int id;
+  final int parentId;
   final Map<String, DBusValue> properties;
   final List<_MenuNode> children;
   final VoidCallback? onSelected;
+
+  bool get hasToggleChildren => children.any(
+    (_MenuNode child) => child.properties.containsKey('toggle-state'),
+  );
+}
+
+class _MenuUpdate {
+  const _MenuUpdate({
+    required this.revision,
+    required this.updatedProps,
+    required this.removedProps,
+    required this.changedParents,
+  });
+
+  final int revision;
+  final List<DBusValue> updatedProps;
+  final List<DBusValue> removedProps;
+  final List<int> changedParents;
 }
 
 class _DbusMenuObject extends DBusObject {
@@ -541,12 +574,14 @@ class _DbusMenuObject extends DBusObject {
   int _revision = 1;
   late _MenuNode _root;
   final Map<int, _MenuNode> _nodes = <int, _MenuNode>{};
+  final Set<int> _dirtyParents = <int>{};
 
   bool get hasItems => _root.children.isNotEmpty;
 
   void _resetRoot() {
     _root = _MenuNode(
       id: 0,
+      parentId: -1,
       properties: const <String, DBusValue>{
         'children-display': DBusString('submenu'),
       },
@@ -556,11 +591,13 @@ class _DbusMenuObject extends DBusObject {
       ..[0] = _root;
   }
 
-  int replaceEntries(List<StatusMenuEntry> entries) {
+  _MenuUpdate replaceEntries(List<StatusMenuEntry> entries) {
+    final Map<int, _MenuNode> previous = Map<int, _MenuNode>.of(_nodes);
     int nextId = 1;
     final Map<int, _MenuNode> nodes = <int, _MenuNode>{};
+    final List<int> submenuIds = <int>[];
 
-    List<_MenuNode> buildList(List<StatusMenuEntry> source) {
+    List<_MenuNode> buildList(List<StatusMenuEntry> source, int parentId) {
       final List<_MenuNode> result = <_MenuNode>[];
       for (final StatusMenuEntry entry in source) {
         final int id = nextId++;
@@ -569,6 +606,7 @@ class _DbusMenuObject extends DBusObject {
           case StatusMenuSeparator():
             node = _MenuNode(
               id: id,
+              parentId: parentId,
               properties: const <String, DBusValue>{
                 'type': DBusString('separator'),
                 'visible': DBusBoolean(true),
@@ -576,9 +614,11 @@ class _DbusMenuObject extends DBusObject {
               },
             );
           case StatusMenuSubmenu(:final String label, :final entries):
-            final List<_MenuNode> children = buildList(entries);
+            submenuIds.add(id);
+            final List<_MenuNode> children = buildList(entries, id);
             node = _MenuNode(
               id: id,
+              parentId: parentId,
               properties: <String, DBusValue>{
                 'label': DBusString(_escapeDbusMenuLabel(label)),
                 'children-display': const DBusString('submenu'),
@@ -590,16 +630,18 @@ class _DbusMenuObject extends DBusObject {
           case StatusMenuAction(
             :final String label,
             :final bool? checked,
+            :final bool radio,
             :final VoidCallback onSelected,
           ):
             node = _MenuNode(
               id: id,
+              parentId: parentId,
               properties: <String, DBusValue>{
                 'label': DBusString(_escapeDbusMenuLabel(label)),
                 'visible': const DBusBoolean(true),
                 'enabled': const DBusBoolean(true),
                 if (checked != null) ...<String, DBusValue>{
-                  'toggle-type': const DBusString('checkmark'),
+                  'toggle-type': DBusString(radio ? 'radio' : 'checkmark'),
                   'toggle-state': DBusInt32(checked ? 1 : 0),
                 },
               },
@@ -612,19 +654,69 @@ class _DbusMenuObject extends DBusObject {
       return result;
     }
 
-    final List<_MenuNode> rootChildren = buildList(entries);
+    final List<_MenuNode> rootChildren = buildList(entries, 0);
     _root = _MenuNode(
       id: 0,
+      parentId: -1,
       properties: const <String, DBusValue>{
         'children-display': DBusString('submenu'),
       },
       children: rootChildren,
     );
     nodes[0] = _root;
+
+    final List<DBusValue> updatedProps = <DBusValue>[];
+    final List<DBusValue> removedProps = <DBusValue>[];
+    final Set<int> changedParents = <int>{0};
+
+    for (final MapEntry<int, _MenuNode> entry in nodes.entries) {
+      final int id = entry.key;
+      if (id == 0) {
+        continue;
+      }
+      final _MenuNode next = entry.value;
+      final _MenuNode? prev = previous[id];
+      if (prev == null) {
+        changedParents.add(next.parentId);
+        continue;
+      }
+      final Map<String, DBusValue> diff = <String, DBusValue>{};
+      for (final MapEntry<String, DBusValue> prop in next.properties.entries) {
+        if (prev.properties[prop.key] != prop.value) {
+          diff[prop.key] = prop.value;
+        }
+      }
+      final List<String> removed = <String>[
+        for (final String key in prev.properties.keys)
+          if (!next.properties.containsKey(key)) key,
+      ];
+      if (diff.isNotEmpty) {
+        updatedProps.add(
+          DBusStruct(<DBusValue>[DBusInt32(id), DBusDict.stringVariant(diff)]),
+        );
+        changedParents.add(next.parentId);
+      }
+      if (removed.isNotEmpty) {
+        removedProps.add(
+          DBusStruct(<DBusValue>[DBusInt32(id), DBusArray.string(removed)]),
+        );
+        changedParents.add(next.parentId);
+      }
+    }
+
     _nodes
       ..clear()
       ..addAll(nodes);
-    return ++_revision;
+    _dirtyParents
+      ..clear()
+      ..add(0)
+      ..addAll(submenuIds);
+    return _MenuUpdate(
+      revision: ++_revision,
+      updatedProps: updatedProps,
+      removedProps: removedProps,
+      changedParents: changedParents.toList(growable: false),
+    );
   }
 
   Map<String, DBusValue> _filterProperties(
@@ -670,9 +762,36 @@ class _DbusMenuObject extends DBusObject {
       return false;
     }
     if (eventId == 'clicked') {
+      final DBusValue? toggleState = node.properties['toggle-state'];
+      if (toggleState != null) {
+        // libdbusmenu-qt flips QAction::isChecked() locally on click; re-assert
+        // authoritative state so clicking an already-selected item never desyncs.
+        if (node.parentId >= 0) {
+          _dirtyParents.add(node.parentId);
+        }
+        unawaited(
+          emitSignal(_kMenuInterface, 'ItemsPropertiesUpdated', <DBusValue>[
+            DBusArray(DBusSignature('(ia{sv})'), <DBusValue>[
+              DBusStruct(<DBusValue>[
+                DBusInt32(id),
+                DBusDict.stringVariant(<String, DBusValue>{
+                  'toggle-state': toggleState,
+                }),
+              ]),
+            ]),
+            DBusArray(DBusSignature('(ias)'), const <DBusValue>[]),
+          ]).catchError((_) {}),
+        );
+      }
       node.onSelected?.call();
     }
     return true;
+  }
+
+  bool _needsUpdate(int id) {
+    final bool wasDirty = _dirtyParents.remove(id);
+    final _MenuNode? node = _nodes[id];
+    return wasDirty || (node != null && node.hasToggleChildren);
   }
 
   @override
@@ -828,6 +947,21 @@ class _DbusMenuObject extends DBusObject {
       ],
       signals: <DBusIntrospectSignal>[
         DBusIntrospectSignal(
+          'ItemsPropertiesUpdated',
+          args: <DBusIntrospectArgument>[
+            DBusIntrospectArgument(
+              DBusSignature('a(ia{sv})'),
+              DBusArgumentDirection.out,
+              name: 'updatedProps',
+            ),
+            DBusIntrospectArgument(
+              DBusSignature('a(ias)'),
+              DBusArgumentDirection.out,
+              name: 'removedProps',
+            ),
+          ],
+        ),
+        DBusIntrospectSignal(
           'LayoutUpdated',
           args: <DBusIntrospectArgument>[
             DBusIntrospectArgument(
@@ -973,11 +1107,28 @@ class _DbusMenuObject extends DBusObject {
         }
         return DBusMethodSuccessResponse(<DBusValue>[DBusArray.int32(errors)]);
       case 'AboutToShow':
-        return DBusMethodSuccessResponse(const <DBusValue>[DBusBoolean(false)]);
-      case 'AboutToShowGroup':
+        if (methodCall.values.length != 1) {
+          return DBusMethodErrorResponse.invalidArgs();
+        }
         return DBusMethodSuccessResponse(<DBusValue>[
-          DBusArray.int32(const <int>[]),
-          DBusArray.int32(const <int>[]),
+          DBusBoolean(_needsUpdate(methodCall.values[0].asInt32())),
+        ]);
+      case 'AboutToShowGroup':
+        if (methodCall.values.length != 1) {
+          return DBusMethodErrorResponse.invalidArgs();
+        }
+        final List<int> updatesNeeded = <int>[];
+        final List<int> idErrors = <int>[];
+        for (final int id in methodCall.values[0].asInt32Array()) {
+          if (!_nodes.containsKey(id)) {
+            idErrors.add(id);
+          } else if (_needsUpdate(id)) {
+            updatesNeeded.add(id);
+          }
+        }
+        return DBusMethodSuccessResponse(<DBusValue>[
+          DBusArray.int32(updatesNeeded),
+          DBusArray.int32(idErrors),
         ]);
       default:
         return DBusMethodErrorResponse.unknownMethod();
