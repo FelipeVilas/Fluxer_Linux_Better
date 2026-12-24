@@ -163,12 +163,14 @@ class VoiceActiveSpeakers extends _$VoiceActiveSpeakers {
   Future<void> _attachLocalMicTrack(AudioTrack? track) async {
     _localMicTrack = track;
     final int generation = ++_localVisualizerGeneration;
+    if (track == null) {
+      _setLocalSpeaking(speaking: false, immediate: true);
+    }
     await _teardownLocalVisualizer();
     if (generation != _localVisualizerGeneration) {
       return;
     }
     if (track == null) {
-      _setLocalSpeaking(speaking: false);
       return;
     }
     try {
@@ -190,7 +192,7 @@ class VoiceActiveSpeakers extends _$VoiceActiveSpeakers {
       _recomputeRoomSpeakingKeys();
     } on Object {
       if (generation == _localVisualizerGeneration) {
-        _localVisualizerActive = false;
+        await _teardownLocalVisualizer();
         _setLocalSpeaking(speaking: false);
       }
     }

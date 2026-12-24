@@ -125,15 +125,11 @@ void main() {
           overrides: [
             voiceSessionProvider.overrideWith(() => _RoomVoiceSession(room)),
             voiceActiveSpeakersProvider.overrideWith(
-              () => VoiceActiveSpeakers(
-                createLocalVisualizer: (_) => visualizer,
-              ),
+              () =>
+                  VoiceActiveSpeakers(createLocalVisualizer: (_) => visualizer),
             ),
           ],
-        );
-        addTearDown(container.dispose);
-
-        container.read(voiceActiveSpeakersProvider);
+        )..read(voiceActiveSpeakersProvider);
         async.flushMicrotasks();
         expect(visualizer.started, isTrue);
         expect(
@@ -152,8 +148,9 @@ void main() {
         // Silence releases after the short hangover even if server lags behind.
         room.emitSpeakers(<Participant>[lp]);
         visualizer.emitLevel(0.01);
-        async.flushMicrotasks();
-        async.elapse(const Duration(milliseconds: 250));
+        async
+          ..flushMicrotasks()
+          ..elapse(const Duration(milliseconds: 250));
         expect(
           container.read(voiceActiveSpeakersProvider).speakingKeys,
           isEmpty,
@@ -208,8 +205,8 @@ class _FakeLocalAudioTrack implements LocalAudioTrack {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class _FakeLocalTrackPublication
-    implements LocalTrackPublication<LocalTrack> {
+// ignore: avoid_implementing_value_types -- test fake for LiveKit SDK class
+class _FakeLocalTrackPublication implements LocalTrackPublication<LocalTrack> {
   _FakeLocalTrackPublication(this.track);
 
   @override
@@ -222,6 +219,7 @@ class _FakeLocalTrackPublication
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+// ignore: avoid_implementing_value_types -- test fake for LiveKit SDK class
 class _FakeLocalParticipant implements LocalParticipant {
   _FakeLocalParticipant({
     required this.identity,
@@ -260,6 +258,7 @@ class _FakeRoom with EventsEmittable<RoomEvent> implements Room {
 
   void emitSpeakers(List<Participant> speakers) {
     _speakers = speakers;
+    // ignore: invalid_use_of_internal_member -- emits test room events
     events.emit(ActiveSpeakersChangedEvent(speakers: speakers));
   }
 
@@ -274,6 +273,7 @@ class _FakeVisualizer extends AudioVisualizer {
   bool started = false;
 
   void emitLevel(double level) {
+    // ignore: invalid_use_of_internal_member -- emits test visualizer events
     events.emit(AudioVisualizerEvent(track: track, event: <double>[level]));
   }
 
