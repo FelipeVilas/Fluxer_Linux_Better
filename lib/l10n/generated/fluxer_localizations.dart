@@ -18456,7 +18456,7 @@ abstract class FluxerLocalizations {
   /// Explains the RNNoise noise suppression option.
   ///
   /// In en, this message translates to:
-  /// **'Recommended. Removes noise like typing and fans while you talk.'**
+  /// **'Lightweight neural filter. Reduces steady background noise.'**
   String get audioAndVideoNoiseSuppressionRnnoiseDescription;
 
   /// Explains the DeepFilterNet 3 noise suppression option.

@@ -29066,6 +29066,14 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
       'O tema do sistema desativa automaticamente a sincronização para rastrear a preferência do seu sistema neste dispositivo.';
 
   @override
+  String get lookAndFeelUseSystemDynamicColorsLabel =>
+      'Usar cores do Material You';
+
+  @override
+  String get lookAndFeelUseSystemDynamicColorsDescription =>
+      'Adapte o tema com as cores do sistema do seu dispositivo.';
+
+  @override
   String get lookAndFeelThemeSyncFailed =>
       'Não foi possível sincronizar o tema com sua conta. Tente novamente.';
 
@@ -29226,6 +29234,11 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   @override
   String lookAndFeelMessageGroupSpacingValue(int spacing) {
     return '${spacing}px';
+  }
+
+  @override
+  String lookAndFeelPixelsAccessibleValue(int value) {
+    return '$value pixels';
   }
 
   @override
@@ -29408,16 +29421,28 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
       'Mostre a seção Ativos agora na tela inicial para encontrar amigos em canais de voz. Você verá uma prévia, informações do canal, quem está lá e um atalho para participar.';
 
   @override
+  String get lookAndFeelFavoritesSectionTitle => 'Canais favoritos';
+
+  @override
   String get lookAndFeelFavoritesSectionDescription =>
       'Controle a visibilidade dos favoritos em todo o aplicativo.';
+
+  @override
+  String get lookAndFeelEnableFavoritesLabel => 'Mostrar canais favoritos';
 
   @override
   String get lookAndFeelEnableFavoritesDescription =>
       'Quando ativado, você pode favoritar canais e eles aparecerão na seção Favoritos. Quando desativado, todos os elementos de UI relacionados a favoritos (botões, itens de menu) serão ocultados. Seus favoritos existentes serão preservados.';
 
   @override
+  String get favoritesEmptyTitle => 'Nenhum canal favorito ainda';
+
+  @override
   String get favoritesEmptyDescription =>
       'Marque canais do cabeçalho do chat para mantê-los aqui.';
+
+  @override
+  String get favoritesWelcomeTitle => 'Boas-vindas aos Canais favoritos';
 
   @override
   String get favoritesWelcomeDescription =>
@@ -29426,6 +29451,27 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   @override
   String get favoritesWelcomeTip =>
       'Não é para você? Desative a qualquer momento.';
+
+  @override
+  String get favoritesDisableButton => 'Ocultar canais favoritos';
+
+  @override
+  String get favoritesAddedToast => 'Adicionado aos canais favoritos';
+
+  @override
+  String get favoritesRemovedToast => 'Removido dos canais favoritos';
+
+  @override
+  String get favoritesHiddenToast => 'Canais favoritos ocultados';
+
+  @override
+  String get favoritesMute => 'Silenciar canais favoritos';
+
+  @override
+  String get favoritesUnmute => 'Reativar som dos canais favoritos';
+
+  @override
+  String get favoritesHeaderMenu => 'Abrir menu de canais favoritos';
 
   @override
   String get favoritesCreateCategory => 'Criar categoria';
@@ -29459,6 +29505,9 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
 
   @override
   String get savedMediaGifBadge => 'GIF';
+
+  @override
+  String get favoritesHideConfirmTitle => 'Ocultar canais favoritos';
 
   @override
   String get favoritesHideConfirmDescription =>
@@ -30119,6 +30168,19 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   }
 
   @override
+  String voiceConnectionConfirmLimitDescription(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other:
+          'Você já está usando todas as $limit conexões permitidas para este canal de voz. Troque para este dispositivo ou cancele.',
+      one:
+          'Você já está usando a única conexão permitida para este canal de voz. Troque para este dispositivo ou cancele.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get voiceConnectionConfirmSwitch => 'Mudar para este aparelho';
 
   @override
@@ -30232,8 +30294,26 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   String get voiceControlVideo => 'Vídeo';
 
   @override
+  String get voiceControlMoreOptions => 'Mais opções';
+
+  @override
+  String get voiceControlInputSettings => 'Configurações de entrada';
+
+  @override
+  String get voiceControlOutputSettings => 'Configurações de saída';
+
+  @override
+  String get voiceControlCameraSettings => 'Configurações de câmera';
+
+  @override
   String get voiceControlScreenShareSettings =>
       'Configurações de compartilhamento de tela';
+
+  @override
+  String get voiceControlStartScreenShare => 'Compartilhar sua tela';
+
+  @override
+  String get voiceControlStopScreenShare => 'Parar compartilhamento';
 
   @override
   String get voiceControlFlipCamera => 'Virar câmera';
@@ -30261,6 +30341,116 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
 
   @override
   String get voiceCallControlsSheetLabel => 'Controles da chamada de voz';
+
+  @override
+  String get voiceCallBarOpenCallHint => 'Abre a chamada';
+
+  @override
+  String get voiceParticipantSpeaking => 'Falando';
+
+  @override
+  String get voiceParticipantOptionsAction => 'Opções do participante';
+
+  @override
+  String voiceParticipantOtherDevicesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar mais $count dispositivos',
+      one: 'Mostrar mais 1 dispositivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voiceParticipantOptionsFor(String name) {
+    return 'Opções de participante para $name';
+  }
+
+  @override
+  String get voiceParticipantCollapseDevices => 'Recolher dispositivos';
+
+  @override
+  String get voiceFocusShowMembers => 'Mostrar membros';
+
+  @override
+  String get voiceFocusHideMembers => 'Ocultar membros';
+
+  @override
+  String get voiceFocusResizeMembersRow => 'Redimensionar fileira de membros';
+
+  @override
+  String get voicePipReturnToCallLabel => 'Voltar para a chamada';
+
+  @override
+  String voiceAnnounceUserJoined(String name) {
+    return '$name entrou';
+  }
+
+  @override
+  String voiceAnnounceUserLeft(String name) {
+    return '$name saiu';
+  }
+
+  @override
+  String voiceAnnounceUsersJoined(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pessoas entraram',
+      one: '1 pessoa entrou',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voiceAnnounceUsersLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pessoas saíram',
+      one: '1 pessoa saiu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceAnnounceSomeone => 'Alguém';
+
+  @override
+  String get voiceAnnounceConnected => 'Conectado à chamada de voz';
+
+  @override
+  String get voiceAnnounceReconnecting => 'Reconectando à chamada de voz';
+
+  @override
+  String get voiceAnnounceReconnected => 'Reconectado à chamada de voz';
+
+  @override
+  String get voiceAnnounceDisconnected => 'Desconectado da chamada de voz';
+
+  @override
+  String get voiceAnnounceMoved => 'Agora em outro canal de voz';
+
+  @override
+  String get voiceAnnounceServerMuted => 'Um moderador silenciou você';
+
+  @override
+  String get voiceAnnounceServerUnmuted =>
+      'Um moderador reativou seu microfone';
+
+  @override
+  String get voiceAnnounceServerDeafened => 'Um moderador ensurdeceu você';
+
+  @override
+  String get voiceAnnounceServerUndeafened =>
+      'Um moderador desativou seu ensurdecer';
+
+  @override
+  String get voiceAnnounceMicMuted => 'Microfone silenciado';
+
+  @override
+  String get voiceAnnounceMicUnmuted => 'Microfone reativado';
 
   @override
   String get voiceConnectionDisconnected => 'Desconectado';
@@ -30412,6 +30602,15 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   String get voiceOutputRouteBluetooth => 'Bluetooth';
 
   @override
+  String get voiceOutputRouteBluetoothLe => 'Bluetooth LE';
+
+  @override
+  String get voiceOutputRouteHearingAid => 'Aparelho auditivo';
+
+  @override
+  String get voiceOutputRouteUsb => 'Headset USB';
+
+  @override
   String get voiceChangeAudioOutputLabel => 'Alterar saída de áudio';
 
   @override
@@ -30489,6 +30688,51 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
       'Inclui todo o som da saída padrão, até o de outros aplicativos e o desta chamada. O microfone tem um controle separado.';
 
   @override
+  String get voiceScreenSharePickerTitle => 'Escolha o que compartilhar';
+
+  @override
+  String get voiceScreenSharePickerChangeTitle =>
+      'Alterar fonte da transmissão';
+
+  @override
+  String get voiceScreenSharePickerApplicationsTab => 'Aplicativos';
+
+  @override
+  String get voiceScreenSharePickerEntireScreenTab => 'Tela inteira';
+
+  @override
+  String get voiceScreenSharePickerShareAction => 'Compartilhar tela';
+
+  @override
+  String get voiceScreenSharePickerWindowFallback => 'Janela de aplicativo';
+
+  @override
+  String get voiceScreenSharePickerDisplayFallback => 'Tela';
+
+  @override
+  String get voiceScreenSharePickerNoWindowsTitle =>
+      'Nenhuma janela de aplicativo encontrada';
+
+  @override
+  String get voiceScreenSharePickerNoWindowsBody =>
+      'Abra uma janela de aplicativo e tente novamente.';
+
+  @override
+  String get voiceScreenSharePickerNoDisplaysTitle => 'Nenhuma tela encontrada';
+
+  @override
+  String get voiceScreenSharePickerNoDisplaysBody =>
+      'Conecte um monitor e tente novamente.';
+
+  @override
+  String get voiceScreenSharePickerLoadFailed =>
+      'Falha ao carregar fontes compartilháveis.';
+
+  @override
+  String get voiceScreenSharePickerStreamSettings =>
+      'Configurações da transmissão';
+
+  @override
   String get voiceScreenSharePickerSmootherVideo => 'Vídeo mais fluido';
 
   @override
@@ -30501,6 +30745,35 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   String get voiceScreenShareAudioNone => 'Sem áudio';
 
   @override
+  String get voiceScreenSharePickerCheckingPermission =>
+      'Verificando permissão de gravação de tela...';
+
+  @override
+  String get voiceScreenSharePickerPermissionRequired =>
+      'Permissão de gravação de tela necessária';
+
+  @override
+  String voiceScreenSharePickerPermissionBody(String productName) {
+    return 'Abra Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela e permita o $productName.';
+  }
+
+  @override
+  String get voiceScreenSharePickerPermissionWaiting =>
+      'Ainda aguardando acesso à gravação de tela';
+
+  @override
+  String voiceScreenSharePickerPermissionRelaunchBody(String productName) {
+    return 'Permita o $productName em Gravação de Tela nos Ajustes do Sistema. Se já estiver permitido, reinicie o $productName para o macOS aplicar.';
+  }
+
+  @override
+  String get voiceScreenShareHidePreviewThumbnail =>
+      'Ocultar miniatura de pré-visualização';
+
+  @override
+  String get voiceScreenShareChangeStream => 'Alterar transmissão';
+
+  @override
   String get voiceScreenShareStreamQuality => 'Qualidade da transmissão';
 
   @override
@@ -30508,6 +30781,10 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
 
   @override
   String get voiceScreenShareEndTooltip => 'Parar de compartilhar';
+
+  @override
+  String get voiceScreenShareConfigureTooltip =>
+      'Configurar ou encerrar compartilhamento de tela';
 
   @override
   String voiceVideoZoomLevel(String scale) {
@@ -34316,6 +34593,9 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
       'Controlar os prompts de confirmação durante chamadas de voz e vídeo.';
 
   @override
+  String get audioAndVideoInputAndOutputTitle => 'Entrada e saída';
+
+  @override
   String get audioAndVideoInputDeviceLabel => 'Dispositivo de entrada';
 
   @override
@@ -34368,6 +34648,17 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   String get audioAndVideoNoiseSuppressionNoneLabel => 'Nenhum';
 
   @override
+  String get audioAndVideoEchoCancellationLabel => 'Cancelamento de eco';
+
+  @override
+  String get audioAndVideoAutomaticGainControlLabel =>
+      'Controle automático de ganho';
+
+  @override
+  String get audioAndVideoAutoGainControlDescription =>
+      'Equilibra o volume do seu microfone para não ficar muito baixo.';
+
+  @override
   String get audioAndVideoNoiseSuppressionGateLabel => 'Noise gate';
 
   @override
@@ -34399,11 +34690,36 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   }
 
   @override
-  String get audioAndVideoEchoCancellationLabel => 'Cancelamento de eco';
+  String get audioAndVideoEchoCancellationDescription =>
+      'Impede que o som dos alto-falantes volte para o seu microfone.';
 
   @override
-  String get audioAndVideoAutomaticGainControlLabel =>
-      'Controle automático de ganho';
+  String get voiceAudioProcessingDirectInput =>
+      'Processamento de áudio (entrada direta, sem filtros)';
+
+  @override
+  String get voiceAudioProcessingFocusedVoice =>
+      'Processamento de áudio (voz focada)';
+
+  @override
+  String get voiceAudioProcessingCustomEnhanced =>
+      'Processamento de áudio (personalizado, aprimorado)';
+
+  @override
+  String get voiceAudioProcessingCustom =>
+      'Processamento de áudio (personalizado)';
+
+  @override
+  String get voiceAudioProcessingCustomNoSuppression =>
+      'Processamento de áudio (personalizado, sem supressão)';
+
+  @override
+  String audioAndVideoExternalProcessorWarning(String processor) {
+    return 'Parece que você está usando $processor. Somar o processamento do Fluxer por cima pode causar bombeamento ou distorção. A entrada direta passa o áudio sem alterações.';
+  }
+
+  @override
+  String get audioAndVideoSwitchToDirectInput => 'Mudar para entrada direta';
 
   @override
   String get audioAndVideoMicTestSectionTitle => 'Teste de microfone';
@@ -34449,7 +34765,16 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   String get audioAndVideoFrameRate60Label => '60 FPS';
 
   @override
+  String get audioAndVideoFrameRate120Label => '120 FPS';
+
+  @override
+  String get audioAndVideoQuality1440pLabel => '1440p';
+
+  @override
   String get audioAndVideoQualitySourceLabel => 'Original';
+
+  @override
+  String get audioAndVideoStreamingModeSectionTitle => 'Modo de transmissão';
 
   @override
   String get audioAndVideoStreamingModeGaming => 'Jogos';
@@ -34460,6 +34785,103 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
 
   @override
   String get audioAndVideoStreamingModeCustom => 'Personalizado';
+
+  @override
+  String audioAndVideoStreamingModeGamingDescription(
+    int frameRate,
+    String resolution,
+  ) {
+    return 'Fluidez a $frameRate FPS em até $resolution';
+  }
+
+  @override
+  String audioAndVideoStreamingModeScreenShareDescription(
+    String resolution,
+    int frameRate,
+  ) {
+    return 'Texto nítido em até $resolution, $frameRate FPS';
+  }
+
+  @override
+  String get audioAndVideoStreamingModeCustomDescription =>
+      'Ajuste seus próprios valores';
+
+  @override
+  String audioAndVideoScreenSharePresetOwned(String preset) {
+    return 'Definido pela predefinição $preset. Escolher um valor aqui muda para Personalizado.';
+  }
+
+  @override
+  String audioAndVideoScreenShareSavedNeedsPremium(
+    String savedResolution,
+    int savedFrameRate,
+    String premiumProductName,
+    String resolution,
+    int frameRate,
+  ) {
+    return 'Sua configuração salva de $savedResolution a $savedFrameRate FPS requer $premiumProductName, então a transmissão usa $resolution a $frameRate FPS.';
+  }
+
+  @override
+  String get audioAndVideoScreenShareGroupTitle => 'Compartilhamento de tela';
+
+  @override
+  String audioAndVideoScreenShareUpsellTitle(String premiumProductName) {
+    return 'Desbloqueie transmissão em HD com $premiumProductName';
+  }
+
+  @override
+  String get audioAndVideoScreenShareUpsellDescription =>
+      'Compartilhe sua tela em alta definição (1080p), quad HD (1440p) ou resolução nativa da fonte em até 60 FPS.';
+
+  @override
+  String get audioAndVideoScreenShareUpsellDescriptionMobile =>
+      'Compartilhe sua tela em 1080p no aplicativo e em quad HD (1440p) ou resolução nativa da fonte em até 60 FPS no app para desktop.';
+
+  @override
+  String audioAndVideoGetPremium(String premiumProductName) {
+    return 'Obter $premiumProductName';
+  }
+
+  @override
+  String get audioAndVideoAdvancedVideoSettingsLabel =>
+      'Configurações avançadas de vídeo';
+
+  @override
+  String get audioAndVideoOpenAdvancedMediaSettings =>
+      'Abrir configurações avançadas de mídia';
+
+  @override
+  String audioAndVideoHighFrameRateRequiresPremium(String premiumProductName) {
+    return 'Taxas acima de 30 FPS exigem $premiumProductName';
+  }
+
+  @override
+  String audioAndVideoInstanceScreenShareLimit(
+    String resolution,
+    int frameRate,
+  ) {
+    return 'Esta instância permite atualmente compartilhar tela em até $resolution a $frameRate FPS.';
+  }
+
+  @override
+  String get audioAndVideoIosScreenShareLimit =>
+      'O compartilhamento de tela no iOS é limitado a 1080p.';
+
+  @override
+  String get audioAndVideoScreenShareBitrateLabel => 'Taxa de bits (bitrate)';
+
+  @override
+  String get audioAndVideoScreenShareBitrateDescription =>
+      'No modo Automático, a taxa de bits acompanha sua resolução e taxa de quadros. Valores maiores mantêm movimentos rápidos mais nítidos e consomem mais upload.';
+
+  @override
+  String get audioAndVideoScreenShareBitrateAutomatic => 'Automático';
+
+  @override
+  String audioAndVideoScreenShareBitrateMbps(String bitrate) {
+    return '$bitrate Mbps';
+  }
 
   @override
   String get audioAndVideoSkipHideOwnCameraConfirmLabel =>
@@ -35048,6 +35470,13 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
       'Atalhos de teclado nas dicas de ferramentas';
 
   @override
+  String get advancedSettingEnableFavoritesLabel => 'Mostrar canais favoritos';
+
+  @override
+  String get advancedSettingEnableFavoritesDescription =>
+      'Mostrar canais favoritos na lista de comunidades e nos menus';
+
+  @override
   String get advancedSettingVoiceChannelJoinBehaviorLabel =>
       'Comportamento ao entrar no canal de voz';
 
@@ -35181,6 +35610,10 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   @override
   String get advancedSettingShowMediaDownloadLabel =>
       'Mostrar botão de download';
+
+  @override
+  String get advancedSettingShowMediaFavoriteLabel =>
+      'Mostrar botão Adicionar aos favoritos em mídias';
 
   @override
   String get advancedSettingShowSuppressEmbedsLabel =>
@@ -40905,8 +41338,1109 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
   String get voiceDiagnosticsInCallHint => 'In a call';
 
   @override
+  String get desktopDownloadsView => 'Ver downloads';
+
+  @override
+  String desktopDownloadsViewActive(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString downloads em andamento',
+      one: '$countString download em andamento',
+    );
+    return 'Ver downloads. $_temp0';
+  }
+
+  @override
+  String get desktopDownloadsTitle => 'Downloads';
+
+  @override
+  String get desktopDownloadsClear => 'Limpar lista';
+
+  @override
+  String get desktopDownloadsShowInFolder => 'Mostrar na pasta';
+
+  @override
+  String get desktopDownloadsCancel => 'Cancelar download';
+
+  @override
+  String get desktopDownloadsRemove => 'Remover da lista';
+
+  @override
+  String get desktopDownloadsCompleted => 'Concluído';
+
+  @override
+  String get desktopDownloadsCancelled =>
+      'Cancelado. O arquivo parcial foi excluído.';
+
+  @override
+  String get desktopDownloadsFileMissing => 'O arquivo foi movido ou excluído.';
+
+  @override
+  String get desktopDownloadsFailed => 'Falhou';
+
+  @override
+  String get desktopDownloadsStarting => 'Iniciando';
+
+  @override
+  String desktopDownloadsProgress(String progress, String total) {
+    return '$progress de $total';
+  }
+
+  @override
+  String get desktopDownloadCompleteToast => 'Download concluído';
+
+  @override
+  String desktopTrayShow(String productName) {
+    return 'Mostrar $productName';
+  }
+
+  @override
+  String desktopTrayHide(String productName) {
+    return 'Ocultar $productName';
+  }
+
+  @override
+  String desktopBadgeUnreadMessages(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Mensagens não lidas: $countString';
+  }
+
+  @override
+  String get desktopTrayOpenSettings => 'Abrir configurações';
+
+  @override
+  String get desktopTrayStatus => 'Status';
+
+  @override
+  String get desktopTrayAccounts => 'Contas';
+
+  @override
+  String get desktopTrayMuteMic => 'Silenciar microfone';
+
+  @override
+  String get desktopTrayUnmuteMic => 'Reativar microfone';
+
+  @override
+  String get desktopTrayDeafen => 'Ensurdecer';
+
+  @override
+  String get desktopTrayUndeafen => 'Desativar ensurdecer';
+
+  @override
+  String desktopTrayDisconnectFrom(String channel) {
+    return 'Desconectar de $channel';
+  }
+
+  @override
+  String get desktopTrayDisconnectVoice => 'Desconectar da chamada de voz';
+
+  @override
+  String get desktopTrayCheckForUpdates => 'Verificar atualizações';
+
+  @override
+  String desktopTrayUpdateNow(String productName) {
+    return 'Atualizar $productName agora';
+  }
+
+  @override
+  String get desktopTrayCopyBuildInfo => 'Copiar informações da build';
+
+  @override
+  String desktopTrayRestart(String productName) {
+    return 'Reiniciar $productName';
+  }
+
+  @override
+  String desktopTrayQuit(String productName) {
+    return 'Sair do $productName';
+  }
+
+  @override
+  String get userSettingsNavDesktop => 'Desktop';
+
+  @override
+  String get desktopSettingsWindowSectionTitle => 'Janela do desktop';
+
+  @override
+  String get desktopSettingsShowTrayIcon =>
+      'Mostrar ícone na bandeja do sistema';
+
+  @override
+  String get desktopSettingsShowMenuBarIcon =>
+      'Mostrar ícone na barra de menus';
+
+  @override
+  String get desktopSettingsMinimizeToTray => 'Minimizar para a bandeja';
+
+  @override
+  String get desktopSettingsMinimizeToMenuBar =>
+      'Minimizar para a barra de menus';
+
+  @override
+  String get desktopSettingsCloseToTray => 'Fechar para a bandeja';
+
+  @override
+  String get desktopSettingsCloseToMenuBar => 'Fechar para a barra de menus';
+
+  @override
+  String get desktopSettingsLaunchAtLogin => 'Iniciar com o sistema';
+
+  @override
+  String get desktopSettingsStartMinimized => 'Iniciar minimizado';
+
+  @override
+  String get desktopSettingsStartMinimizedTrayDescription =>
+      'Ao iniciar com o sistema, abrir na bandeja em vez de exibir a janela';
+
+  @override
+  String get desktopSettingsStartMinimizedMenuBarDescription =>
+      'Ao iniciar com o sistema, abrir na barra de menus em vez de exibir a janela';
+
+  @override
+  String get desktopSettingsRememberWindowState =>
+      'Lembrar tamanho e posição da janela';
+
+  @override
+  String get desktopSettingsColoredTrayIcon => 'Usar ícone colorido na bandeja';
+
+  @override
+  String get desktopSettingsColoredTrayIconDescription =>
+      'Exibe o ícone colorido em vez de um ícone monocromático que combina com a barra de tarefas.';
+
+  @override
+  String get desktopSettingsUnreadLauncherBadge =>
+      'Selo no ícone para mensagens não lidas';
+
+  @override
+  String get desktopSettingsUnreadLauncherBadgeDescription =>
+      'Barras de tarefas no Linux só exibem números, então mensagens não lidas sem menção aparecem como 1. Menções sempre mostram a contagem.';
+
+  @override
+  String get desktopSettingsDarkTaskbarBadge =>
+      'Usar selo escuro na barra de tarefas';
+
+  @override
+  String get desktopSettingsDarkTaskbarBadgeDescription =>
+      'Exibe o selo de não lidas no botão da barra de tarefas em cinza escuro em vez de vermelho.';
+
+  @override
+  String get desktopSettingsUseNativeTitleBar => 'Usar barra de título nativa';
+
+  @override
+  String get desktopSettingsRestartRequiredDescription =>
+      'Tem efeito após reiniciar o aplicativo.';
+
+  @override
+  String get desktopSettingsTrayIconColorTitle => 'Cor do ícone na bandeja';
+
+  @override
+  String get desktopSettingsTrayIconColorColoredNotice =>
+      'Desative o ícone colorido da bandeja para escolher uma cor aqui.';
+
+  @override
+  String get desktopSettingsTrayIconColorAuto =>
+      'Combinar com a barra de tarefas';
+
+  @override
+  String get desktopSettingsTrayIconColorAutoDescription =>
+      'Escolhe branco ou preto de acordo com a cor da barra de tarefas ou painel.';
+
+  @override
+  String get desktopSettingsTrayIconColorWhite => 'Branco';
+
+  @override
+  String get desktopSettingsTrayIconColorBlack => 'Preto';
+
+  @override
+  String get desktopBadgeUnreadMessagesNoCount => 'Mensagens não lidas';
+
+  @override
+  String get keybindActionPushToTalk => 'Pressionar para falar';
+
+  @override
+  String get keybindActionPushToMute => 'Pressionar para silenciar';
+
+  @override
+  String get keybindActionToggleVoiceActivity =>
+      'Alternar detecção de voz / pressionar para falar';
+
+  @override
+  String get keybindRecorderSemanticLabel => 'Gravar atalho';
+
+  @override
+  String get keybindRecorderRecording =>
+      'Pressione uma combinação de teclas ou botão do mouse…';
+
+  @override
+  String get keybindRecorderUnassigned => 'Não atribuído';
+
+  @override
+  String get keybindMouseButtonLeft => 'Botão esquerdo do mouse';
+
+  @override
+  String get keybindMouseButtonMiddle => 'Botão do meio do mouse';
+
+  @override
+  String get keybindMouseButtonRight => 'Botão direito do mouse';
+
+  @override
+  String get keybindMouseButtonBack => 'Botão voltar do mouse';
+
+  @override
+  String get keybindMouseButtonForward => 'Botão avançar do mouse';
+
+  @override
+  String keybindMouseButtonNumber(int button) {
+    return 'Botão $button do mouse';
+  }
+
+  @override
+  String get keybindsCustomSectionTitle => 'Atalhos personalizados';
+
+  @override
+  String get keybindsCustomSectionDescription =>
+      'Adicione seus próprios atalhos. Um atalho personalizado substitui o atalho padrão para a mesma ação.';
+
+  @override
+  String get keybindsAddKeybind => 'Adicionar atalho';
+
+  @override
+  String get keybindsRemoveKeybind => 'Remover atalho';
+
+  @override
+  String get keybindsChooseAction => 'Escolher uma ação';
+
+  @override
+  String get keybindsDisableBuiltinLabel => 'Desativar atalhos padrão';
+
+  @override
+  String get keybindsDisableBuiltinDescription =>
+      'Apenas seus atalhos personalizados funcionarão.';
+
+  @override
+  String get keybindsSyncAcrossDevicesLabel =>
+      'Sincronizar atalhos entre dispositivos';
+
+  @override
+  String get keybindsSyncAcrossDevicesDescription =>
+      'Use os mesmos atalhos personalizados e configurações de pressionar para falar em todos os dispositivos conectados a esta conta.';
+
+  @override
+  String get audioAndVideoInputModeTitle => 'Modo de entrada';
+
+  @override
+  String get audioAndVideoPushToTalkLabel => 'Pressionar para falar';
+
+  @override
+  String get audioAndVideoPushToTalkDescription =>
+      'Seu microfone só transmite enquanto você segura a tecla de pressionar para falar com o aplicativo em foco.';
+
+  @override
+  String get audioAndVideoPushToTalkKeybindLabel =>
+      'Atalho de pressionar para falar';
+
+  @override
+  String get audioAndVideoReleaseDelayLabel => 'Atraso ao soltar';
+
+  @override
+  String get audioAndVideoReleaseDelayDescription =>
+      'Por quanto tempo o microfone continua ativo depois que você solta a tecla.';
+
+  @override
+  String audioAndVideoReleaseDelayMilliseconds(int milliseconds) {
+    return '$milliseconds ms';
+  }
+
+  @override
+  String audioAndVideoReleaseDelaySeconds(String seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get audioAndVideoAutoActivityThresholdLabel =>
+      'Ajustar sensibilidade automaticamente';
+
+  @override
+  String get audioAndVideoAutoActivityThresholdDescription =>
+      'Desative para escolher o quão alto você precisa falar para o microfone transmitir.';
+
+  @override
+  String get audioAndVideoActivityThresholdLabel =>
+      'Sensibilidade de atividade';
+
+  @override
+  String get audioAndVideoActivityThresholdDescription =>
+      'Seu microfone transmite quando a entrada ultrapassa este nível. Use o teste de microfone para conferir.';
+
+  @override
+  String get audioAndVideoShowConnectionIdsLabel => 'Mostrar IDs de conexão';
+
+  @override
+  String get audioAndVideoShowConnectionIdsDescription =>
+      'Exibe o ID da conexão no painel de voz, útil ao relatar problemas em chamadas.';
+
+  @override
+  String get advancedSettingDisableScreenSharePipLabel =>
+      'Desativar miniplayer flutuante (PiP) no compartilhamento de tela';
+
+  @override
+  String get advancedSettingScreenShareAv1OptInLabel =>
+      'Permitir compartilhamento de tela em AV1';
+
+  @override
+  String get advancedSettingScreenShareHevcOptInLabel =>
+      'Permitir compartilhamento de tela em H.265 (HEVC)';
+
+  @override
+  String get advancedSettingScreenShareOptInDescription =>
+      'Desativado por padrão porque pode causar problemas de compatibilidade para quem assiste.';
+
+  @override
+  String get streamerModeSectionTitle => 'Modo streamer';
+
+  @override
+  String get streamerModeSectionDescription =>
+      'Oculte detalhes pessoais e silencie o aplicativo enquanto transmite ou compartilha sua tela.';
+
+  @override
+  String get streamerModeEnableLabel => 'Ativar modo streamer';
+
+  @override
+  String get streamerModeAutoEnableLabel =>
+      'Ativar modo streamer automaticamente';
+
+  @override
+  String get streamerModeAutoEnableDescription =>
+      'Ativa automaticamente quando o OBS ou o XSplit estiver em execução.';
+
+  @override
+  String get streamerModeHidePersonalLabel => 'Ocultar informações pessoais';
+
+  @override
+  String get streamerModeHidePersonalDescription =>
+      'Oculta seu e-mail, conexões de perfil e notas.';
+
+  @override
+  String get streamerModeHideInviteLinksLabel => 'Ocultar links de convite';
+
+  @override
+  String get streamerModeHideInviteLinksDescription =>
+      'Os links de convite ficam ocultos, mas ainda podem ser copiados.';
+
+  @override
+  String get streamerModeDisableSoundsLabel =>
+      'Desativar todos os efeitos sonoros';
+
+  @override
+  String get streamerModeDisableNotificationsLabel => 'Desativar notificações';
+
+  @override
+  String get streamerModeNagbarMessage =>
+      'O modo streamer está ativado. Detalhes pessoais estão ocultos.';
+
+  @override
+  String get streamerModeNagbarDisable => 'Desativar';
+
+  @override
+  String get advancedSettingSequentialFileSendLabel =>
+      'Enviar mensagens com arquivos em ordem';
+
+  @override
+  String get advancedSettingSequentialFileSendDescription =>
+      'Aguarda os envios anteriores terminarem para que mensagens com arquivos cheguem na ordem em que você enviou.';
+
+  @override
+  String get advancedSettingKeepAttachmentsOnEmptyEditLabel =>
+      'Manter anexos ao limpar o texto de uma edição';
+
+  @override
+  String get advancedSettingKeepAttachmentsOnEmptyEditDescription =>
+      'Salvar uma edição sem texto mantém os anexos em vez de não fazer nada.';
+
+  @override
+  String get advancedSettingDoubleClickActionsLabel =>
+      'Clique duplo em uma mensagem para editar ou responder';
+
+  @override
+  String get advancedSettingDoubleClickActionsDescription =>
+      'Dê um clique duplo na sua própria mensagem para editar ou na de outra pessoa para responder.';
+
+  @override
+  String get advancedSettingShowHelpButtonLabel =>
+      'Mostrar botão da central de ajuda';
+
+  @override
+  String get advancedSettingShowHelpButtonDescription =>
+      'Mostra o botão de interrogação na parte inferior da lista de comunidades.';
+
+  @override
+  String get advancedSettingsCategoryExperimental => 'Experimental';
+
+  @override
+  String get advancedSettingHideBlockedMessagesLabel =>
+      'Ocultar mensagens de usuários bloqueados';
+
+  @override
+  String get advancedSettingHideBlockedMessagesDescription =>
+      'As mensagens bloqueadas são removidas do chat em vez de exibir uma linha recolhida.';
+
+  @override
+  String audioAndVideoEnablePlatformPermission(String permissionName) {
+    return 'Ativar permissão de $permissionName';
+  }
+
+  @override
+  String audioAndVideoPushToTalkPermissionLimited(
+    String productName,
+    String permissionName,
+  ) {
+    return 'O pressionar para falar só funciona com o $productName em foco até que $permissionName seja ativado.';
+  }
+
+  @override
+  String get audioAndVideoPushToTalkGlobalDescription =>
+      'Seu microfone só transmite enquanto você segura a tecla de pressionar para falar.';
+
+  @override
+  String get keybindActionReplyAdjacent =>
+      'Responder às mensagens acima ou abaixo';
+
+  @override
+  String get keybindActionEditAdjacent =>
+      'Editar suas mensagens acima ou abaixo';
+
+  @override
+  String get keybindActionToggleEmbeds => 'Alternar ocultação de embeds';
+
+  @override
+  String get keybindCheatsheetSearch => 'Pesquisar atalhos';
+
+  @override
+  String get keybindCheatsheetEmpty => 'Nenhum atalho encontrado';
+
+  @override
+  String get keybindCheatsheetTitle => 'Atalhos de teclado';
+
+  @override
+  String get keybindSectionAccounts => 'Contas';
+
+  @override
+  String get keybindActionSwitchVoiceChannel => 'Trocar canal de voz';
+
+  @override
+  String get keybindActionToggleDownloads => 'Abrir/fechar painel de downloads';
+
+  @override
+  String get keybindActionOpenAccountSwitcher => 'Abrir seletor de contas';
+
+  @override
+  String get keybindActionSwitchAccountNext => 'Ir para a próxima conta';
+
+  @override
+  String get keybindActionSwitchAccountPrevious => 'Ir para a conta anterior';
+
+  @override
+  String get keybindActionSwitchAccountRecent => 'Voltar para a última conta';
+
+  @override
+  String get keybindActionJumpOtherAccountMention =>
+      'Ir para a menção mais recente em outra conta';
+
+  @override
+  String get keybindActionSearchOtherAccounts => 'Pesquisar em outras contas';
+
+  @override
+  String keybindActionSwitchAccountSlot(int slot) {
+    return 'Mudar para a conta $slot';
+  }
+
+  @override
+  String get keybindsNoOtherAccountMentions =>
+      'Nenhuma menção nova nas suas outras contas.';
+
+  @override
+  String get keybindsMoreOptions => 'Mais opções de atalho';
+
+  @override
+  String get keybindsCustomOptions => 'Opções de atalho personalizado';
+
+  @override
+  String get keybindsSetCustom => 'Definir atalho personalizado';
+
+  @override
+  String keybindsSetCustomFor(String label) {
+    return 'Definir atalho personalizado para \"$label\"';
+  }
+
+  @override
+  String get keybindsDisableBuiltin => 'Desativar atalho padrão';
+
+  @override
+  String get keybindsReEnableBuiltin => 'Reativar atalho padrão';
+
+  @override
+  String get keybindsResetToBuiltin => 'Restaurar padrão';
+
+  @override
+  String keybindsResetActionToBuiltin(String label) {
+    return 'Restaurar \"$label\" para o padrão';
+  }
+
+  @override
+  String get keybindsAddAnotherCustom => 'Adicionar outro atalho personalizado';
+
+  @override
+  String get keybindsGlobalKeybind => 'Atalho global';
+
+  @override
+  String get keybindsDeleteKeybind => 'Excluir atalho';
+
+  @override
+  String get keybindsResetToDefaults => 'Restaurar padrões';
+
+  @override
+  String get keybindsResetAllTitle => 'Restaurar todos os atalhos?';
+
+  @override
+  String get keybindsResetAllDescription =>
+      'Isso remove todos os atalhos personalizados e reativa todos os atalhos padrão. Esta ação não pode ser desfeita.';
+
+  @override
+  String keybindsConflictsWith(String label) {
+    return 'Conflita com $label';
+  }
+
+  @override
+  String get keybindsUnassignedAction => '(não atribuído)';
+
+  @override
+  String get keybindsNoCustomYet => 'Nenhum atalho personalizado ainda.';
+
+  @override
+  String get keybindsNoCustomMatch =>
+      'Nenhum atalho personalizado corresponde à pesquisa.';
+
+  @override
+  String get keybindsNoDefaultsMatch => 'Nenhum atalho corresponde à pesquisa.';
+
+  @override
+  String get keybindsChipOverridden => 'Substituído';
+
+  @override
+  String get keybindsChipDisabled => 'Desativado';
+
+  @override
+  String get keybindsChipUnassigned => 'Não atribuído';
+
+  @override
+  String get keybindsPausedWhileRecording =>
+      'Os atalhos ficam pausados durante a gravação.';
+
+  @override
+  String get keybindRecorderClear => 'Limpar atalho';
+
+  @override
+  String get keybindsChooseActionHint => 'Escolha uma ação.';
+
+  @override
+  String userAreaPushToTalkOn(String pushToTalkHint) {
+    return 'Pressionar para falar ativado. Segure $pushToTalkHint para falar.';
+  }
+
+  @override
+  String get userAreaPushToTalkOnNoKey =>
+      'Pressionar para falar ativado. Segure sua tecla de pressionar para falar para falar.';
+
+  @override
+  String get voiceMutedByModerators => 'Silenciado por moderadores';
+
+  @override
+  String get voiceDeafenedByModerators => 'Ensurdecido por moderadores';
+
+  @override
+  String get voiceNoSpeakPermission =>
+      'Você não tem permissão para falar neste canal';
+
+  @override
+  String get voiceMenuInputProfile => 'Perfil de entrada';
+
+  @override
   String get voiceMenuInputLevel => 'Nível do microfone';
 
   @override
+  String get voiceMenuVideoSettings => 'Configurações de vídeo';
+
+  @override
+  String get voiceMenuPreviewCamera => 'Pré-visualizar câmera';
+
+  @override
+  String get voiceMenuShowMyScreenShare =>
+      'Mostrar meu compartilhamento de tela';
+
+  @override
+  String get voiceMenuVoiceRegionFailed =>
+      'Não foi possível alterar a região de voz.';
+
+  @override
+  String get voiceMenuMoveTo => 'Mover para…';
+
+  @override
+  String get voiceMenuSwitchTo => 'Trocar para…';
+
+  @override
+  String get voiceMenuMuteEntranceSound => 'Silenciar som de entrada';
+
+  @override
+  String get voiceMenuEntranceSoundVolume => 'Volume do som de entrada';
+
+  @override
+  String get voiceMenuDisableVideoLocally => 'Desativar vídeo localmente';
+
+  @override
+  String get voiceMenuShowNonVideoParticipants =>
+      'Mostrar participantes sem vídeo';
+
+  @override
+  String voiceMenuDevices(int count) {
+    return 'Dispositivos ($count)';
+  }
+
+  @override
+  String get voiceMenuThisDevice => 'Este dispositivo';
+
+  @override
+  String get voiceMenuDesktopDevice => 'Desktop';
+
+  @override
+  String get voiceMenuMobileDevice => 'Celular';
+
+  @override
+  String get voiceMenuMuteDevice => 'Silenciar dispositivo';
+
+  @override
+  String get voiceMenuDeafenDevice => 'Ensurdecer dispositivo';
+
+  @override
+  String get voiceMenuTurnOffDeviceCamera => 'Desligar câmera do dispositivo';
+
+  @override
+  String get voiceMenuTurnOffDeviceStream =>
+      'Encerrar transmissão do dispositivo';
+
+  @override
+  String get voiceMenuDisconnectDevice => 'Desconectar dispositivo';
+
+  @override
+  String get voiceMenuCopyDeviceId => 'Copiar ID do dispositivo';
+
+  @override
+  String voiceMenuExpandDevices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Expandir mais $count dispositivos',
+      one: 'Expandir mais 1 dispositivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceMenuCollapseDevices => 'Recolher dispositivos';
+
+  @override
+  String get voiceStreamDoubleClickTip =>
+      'Dê um clique duplo em alguém para assistir à transmissão.';
+
+  @override
+  String get voicePipResize => 'Redimensionar miniplayer (PiP)';
+
+  @override
+  String get voicePipDisableScreenSharePopouts =>
+      'Desativar miniplayer flutuante no compartilhamento de tela';
+
+  @override
+  String get voicePipDisableScreenSharePopoutsTitle =>
+      'Desativar miniplayer flutuante no compartilhamento de tela?';
+
+  @override
+  String voicePipDisableScreenSharePopoutsDescription(String settingsPath) {
+    return 'Isso impede que o miniplayer de compartilhamento de tela abra automaticamente. Você pode reativar em $settingsPath.';
+  }
+
+  @override
+  String get voicePipDisableScreenSharePopoutsConfirm => 'Desativar miniplayer';
+
+  @override
   String get voiceScreenShareShareAudio => 'Compartilhar áudio do sistema';
+
+  @override
+  String get voiceScreenSharePreviewsEnabled =>
+      'As pré-visualizações de compartilhamento de tela estão ativadas.';
+
+  @override
+  String get voiceScreenSharePreviewsDisabled =>
+      'As pré-visualizações de compartilhamento de tela estão desativadas.';
+
+  @override
+  String get voiceScreenSharePreviewsDisable => 'Desativar';
+
+  @override
+  String get voiceScreenSharePreviewsEnable => 'Ativar';
+
+  @override
+  String get voiceScreenSharePreviewsLearnMore =>
+      'Saiba mais sobre pré-visualizações de tela';
+
+  @override
+  String get voiceScreenSharePreviewsTitle =>
+      'Pré-visualizações de compartilhamento de tela';
+
+  @override
+  String get voiceScreenSharePreviewsToggleDescription =>
+      'Enviar quadros de pré-visualização para transmissões de tela.';
+
+  @override
+  String voiceScreenSharePreviewsInfoGuild(String productName) {
+    return 'Quando ativado, o $productName envia quadros JPEG ocasionais do seu compartilhamento de tela para que pessoas com permissão para entrar neste canal de voz vejam uma miniatura antes de assistir.';
+  }
+
+  @override
+  String voiceScreenSharePreviewsInfoGroupDm(String productName) {
+    return 'Quando ativado, o $productName envia quadros JPEG ocasionais do seu compartilhamento de tela para que outras pessoas deste grupo vejam uma miniatura antes de assistir.';
+  }
+
+  @override
+  String voiceScreenSharePreviewsInfoDm(String productName) {
+    return 'Quando ativado, o $productName envia quadros JPEG ocasionais do seu compartilhamento de tela para que a outra pessoa desta DM veja uma miniatura antes de assistir.';
+  }
+
+  @override
+  String voiceScreenSharePreviewsPrivacyGuild(String productName) {
+    return 'As imagens de pré-visualização são armazenadas temporariamente pelo $productName para entrega e não têm criptografia de ponta a ponta. As pessoas ainda precisam de permissão para entrar, mas não precisam estar assistindo à transmissão.';
+  }
+
+  @override
+  String voiceScreenSharePreviewsPrivacyGroupDm(String productName) {
+    return 'As imagens de pré-visualização são armazenadas temporariamente pelo $productName para entrega e não têm criptografia de ponta a ponta. Pessoas neste grupo não precisam estar assistindo à transmissão para ver a miniatura.';
+  }
+
+  @override
+  String voiceScreenSharePreviewsPrivacyDm(String productName) {
+    return 'As imagens de pré-visualização são armazenadas temporariamente pelo $productName para entrega e não têm criptografia de ponta a ponta. Desative as pré-visualizações se não quiser enviar quadros da tela para miniaturas.';
+  }
+
+  @override
+  String get voiceScreenSharePreviewsDisableBody =>
+      'Desativar as pré-visualizações interrompe novos envios. Imagens existentes podem continuar visíveis até o fim da transmissão ou a próxima atualização.';
+
+  @override
+  String get settingsA11yColorHue => 'Matiz';
+
+  @override
+  String settingsA11yColorHueValue(int degrees) {
+    final intl.NumberFormat degreesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String degreesString = degreesNumberFormat.format(degrees);
+
+    return '$degreesString graus';
+  }
+
+  @override
+  String get settingsA11yColorArea => 'Saturação e brilho';
+
+  @override
+  String settingsA11yColorAreaValue(int saturation, int brightness) {
+    final intl.NumberFormat saturationNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String saturationString = saturationNumberFormat.format(saturation);
+    final intl.NumberFormat brightnessNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String brightnessString = brightnessNumberFormat.format(brightness);
+
+    return 'Saturação $saturationString%, brilho $brightnessString%';
+  }
+
+  @override
+  String get settingsA11yColorBrighter => 'Aumentar brilho';
+
+  @override
+  String get settingsA11yColorDarker => 'Diminuir brilho';
+
+  @override
+  String get voiceA11yAnnounceConnecting => 'Conectando à chamada de voz';
+
+  @override
+  String get voiceA11yAnnouncePoorConnection => 'Conexão ruim';
+
+  @override
+  String get voiceA11yAnnounceConnectionRecovered => 'Conexão melhorou';
+
+  @override
+  String voiceA11yAnnounceCameraOn(String name) {
+    return '$name ligou a câmera';
+  }
+
+  @override
+  String voiceA11yAnnounceCameraOff(String name) {
+    return '$name desligou a câmera';
+  }
+
+  @override
+  String voiceA11yAnnounceScreenShareStarted(String name) {
+    return '$name começou a compartilhar a tela';
+  }
+
+  @override
+  String voiceA11yAnnounceScreenShareStopped(String name) {
+    return '$name parou de compartilhar a tela';
+  }
+
+  @override
+  String get voiceA11yAnnounceDeafened => 'Ensurdecido';
+
+  @override
+  String get voiceA11yAnnounceUndeafened => 'Ensurdecer desativado';
+
+  @override
+  String settingsA11yPermissionStateButton(String permission, String state) {
+    return '$permission, $state';
+  }
+
+  @override
+  String get settingsA11yMoveUp => 'Mover para cima';
+
+  @override
+  String get settingsA11yMoveDown => 'Mover para baixo';
+
+  @override
+  String get settingsA11yLocked => 'Bloqueado';
+
+  @override
+  String get settingsA11yShowPresets => 'Mostrar predefinições';
+
+  @override
+  String get settingsA11yLevelSilent => 'Silencioso';
+
+  @override
+  String get settingsA11yLevelLow => 'Baixo';
+
+  @override
+  String get settingsA11yLevelMedium => 'Médio';
+
+  @override
+  String get settingsA11yLevelHigh => 'Alto';
+
+  @override
+  String get voiceA11yConnectionGood => 'boa';
+
+  @override
+  String get voiceA11yConnectionFair => 'razoável';
+
+  @override
+  String get voiceA11yConnectionPoor => 'ruim';
+
+  @override
+  String voiceA11yConnectionQuality(String quality, int latency) {
+    final intl.NumberFormat latencyNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String latencyString = latencyNumberFormat.format(latency);
+
+    return 'Conexão: $quality, $latencyString ms';
+  }
+
+  @override
+  String voiceA11yPageOf(int page, int count) {
+    final intl.NumberFormat pageNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String pageString = pageNumberFormat.format(page);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Página $pageString de $countString';
+  }
+
+  @override
+  String get voiceA11yStageMediaBlocked =>
+      'Indisponível neste palco no momento';
+
+  @override
+  String get voiceControlVideoNoPermission =>
+      'Você não pode ligar a câmera neste canal';
+
+  @override
+  String get voiceControlScreenShareNoPermission =>
+      'Você não pode compartilhar sua tela neste canal';
+
+  @override
+  String settingsA11yKeybindRecordFor(String action) {
+    return 'Gravar atalho para $action';
+  }
+
+  @override
+  String settingsA11yKeybindClearFor(String action) {
+    return 'Limpar atalho para $action';
+  }
+
+  @override
+  String get settingsA11yKeybindEnabled => 'Atalho ativado';
+
+  @override
+  String settingsA11yKeybindEnabledFor(String action) {
+    return 'Atalho para $action ativado';
+  }
+
+  @override
+  String get settingsA11yExpressionName => 'Nome';
+
+  @override
+  String settingsA11yRename(String name) {
+    return 'Renomear $name';
+  }
+
+  @override
+  String get voiceA11yPipMoveTopLeft => 'Mover para o canto superior esquerdo';
+
+  @override
+  String get voiceA11yPipMoveTopRight => 'Mover para o canto superior direito';
+
+  @override
+  String get voiceA11yPipMoveBottomLeft =>
+      'Mover para o canto inferior esquerdo';
+
+  @override
+  String get voiceA11yPipMoveBottomRight =>
+      'Mover para o canto inferior direito';
+
+  @override
+  String voiceA11yScreenOf(String name) {
+    return 'Tela de $name';
+  }
+
+  @override
+  String settingsA11yPercent(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString%';
+  }
+
+  @override
+  String settingsA11ySoundVolume(String sound) {
+    return 'Volume de $sound';
+  }
+
+  @override
+  String get voiceA11yYou => 'você';
+
+  @override
+  String get voiceA11yCameraOn => 'câmera ligada';
+
+  @override
+  String get voiceA11ySharingScreen => 'compartilhando tela';
+
+  @override
+  String get voiceA11yFocused => 'em foco';
+
+  @override
+  String get voiceA11yMuteStream => 'Silenciar transmissão';
+
+  @override
+  String voiceA11yMuteStreamOf(String name) {
+    return 'Silenciar transmissão de $name';
+  }
+
+  @override
+  String get settingsWallpaperPresetSlate => 'Ardósia';
+
+  @override
+  String get settingsWallpaperPresetNavy => 'Azul-marinho';
+
+  @override
+  String get settingsWallpaperPresetForest => 'Floresta';
+
+  @override
+  String get settingsWallpaperPresetBurgundy => 'Bordô';
+
+  @override
+  String get settingsWallpaperPresetPlum => 'Ameixa';
+
+  @override
+  String get settingsWallpaperPresetTeal => 'Azul-petróleo';
+
+  @override
+  String get settingsWallpaperPresetCharcoal => 'Carvão';
+
+  @override
+  String get settingsWallpaperPresetIndigo => 'Índigo';
+
+  @override
+  String get settingsWallpaperPresetDusk => 'Crepúsculo';
+
+  @override
+  String get settingsWallpaperPresetOcean => 'Oceano';
+
+  @override
+  String get settingsWallpaperPresetEmber => 'Brasa';
+
+  @override
+  String get settingsWallpaperPresetAurora => 'Aurora';
+
+  @override
+  String get settingsWallpaperPresetMidnight => 'Meia-noite';
+
+  @override
+  String get settingsWallpaperPresetGrape => 'Uva';
+
+  @override
+  String voiceA11yStreamVolumeMuted(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return 'Silenciado, $valueString%';
+  }
+
+  @override
+  String get voiceA11yPages => 'Páginas';
+
+  @override
+  String voiceA11yPipWidth(int width) {
+    final intl.NumberFormat widthNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String widthString = widthNumberFormat.format(width);
+
+    return '$widthString pixels de largura';
+  }
+
+  @override
+  String get stageMusicStreamer => 'A música fica desativada no modo streamer';
+
+  @override
+  String get settingsAlwaysShowCallControlsLabel =>
+      'Sempre mostrar controles de chamada';
+
+  @override
+  String get settingsAlwaysShowCallControlsDescription =>
+      'Mantém os controles da chamada e os botões dos blocos visíveis na tela em vez de ocultá-los quando ocioso.';
+
+  @override
+  String get favoritesChannelsTitle => 'Canais favoritos';
+
+  @override
+  String get favoritesAddToFavoriteChannels => 'Adicionar aos canais favoritos';
+
+  @override
+  String get favoritesRemoveFromFavoriteChannels =>
+      'Remover dos canais favoritos';
 }
